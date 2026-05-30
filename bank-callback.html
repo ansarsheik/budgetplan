@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Connecting… — BudgetPlan</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script>
+    // HTTPS bridge: Enable Banking redirects here (https, required for production),
+    // then we forward the authorisation result to the locally-running BudgetPlan app.
+    (function () {
+      var LOCAL_APP = 'http://localhost:5173/bank-callback';
+      var params = new URLSearchParams(window.location.search || '');
+      var override = params.get('app');
+      if (override) {
+        try {
+          var u = new URL(override);
+          if (u.hostname === 'localhost' || u.hostname === '127.0.0.1') {
+            LOCAL_APP = u.origin + (u.pathname || '/bank-callback');
+          }
+        } catch (e) {}
+        params.delete('app');
+      }
+      var forward = LOCAL_APP + '?' + params.toString();
+      window.__forward = forward;
+      setTimeout(function () { window.location.replace(forward); }, 400);
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="index.html"><span class="logo">£</span> BudgetPlan</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" style="padding-top:5rem">
+      <span class="eyebrow">Open Banking</span>
+      <h1 style="font-size:clamp(1.8rem,1.4rem+2vw,2.6rem)">Finishing your bank connection…</h1>
+      <p>Returning you to BudgetPlan on your computer. If nothing happens, click below.</p>
+      <p><a id="manual" href="#" style="font-weight:600">Open BudgetPlan →</a></p>
+    </section>
+  </main>
+
+  <script>
+    var a = document.getElementById('manual');
+    if (a && window.__forward) a.setAttribute('href', window.__forward);
+  </script>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>© 2026 BudgetPlan</span>
+      <div class="footer-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+        <a href="mailto:webexr@gmail.com">webexr@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
