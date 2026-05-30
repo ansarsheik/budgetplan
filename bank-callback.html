@@ -9,7 +9,7 @@
     // HTTPS bridge: Enable Banking redirects here (https, required for production),
     // then we forward the authorisation result to the locally-running BudgetPlan app.
     (function () {
-      var LOCAL_APP = 'http://localhost:5173/bank-callback';
+      var LOCAL_APP = 'http://localhost:5174/bank-callback';
       var params = new URLSearchParams(window.location.search || '');
       var override = params.get('app');
       if (override) {
